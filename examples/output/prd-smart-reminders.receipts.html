@@ -212,8 +212,68 @@ footer .small{margin-top:8px;max-width:70ch}
 }
 @media print{.panel{display:none}.counter{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-</head>
-<body>
+<style>
+.report-index{position:sticky;
+top:0;
+z-index:20;
+background:var(--sheet,var(--paper,var(--ground,#fff)));
+color:var(--ink,#18251e);
+border-bottom:1px solid var(--rule,#dce2da);
+padding:12px max(5vw,16px);
+font:400 14px/1.45 var(--sans,system-ui,sans-serif)}
+
+.report-index summary{cursor:pointer;
+font-size:13px;
+letter-spacing:.025em;
+min-height:36px;
+align-items:center}
+.report-index-links{display:flex;
+gap:8px 24px;
+flex-wrap:wrap;
+padding:5px 0}
+.report-index-links a{text-decoration:none;
+border-bottom:1px solid transparent;
+padding:7px 0;
+min-height:34px}
+.report-index-links a:hover{border-color:currentColor}
+.report-index a:focus-visible,.report-skip:focus-visible{outline:2px solid currentColor;
+outline-offset:4px}
+.report-skip{position:fixed;
+top:-100px;
+left:16px;
+z-index:100;
+background:#fff;
+color:#15261c;
+padding:14px 18px}
+.report-skip:focus{top:12px}
+h2[id]{scroll-margin-top:110px}
+th[scope=col]{font-variant-numeric:tabular-nums}
+
+@media(min-width:800px){.report-index summary{display:none}
+.report-index:not([open]) .report-index-links{display:flex}
+}
+
+@media(max-width:799px){.report-index-links{max-height:190px;
+overflow:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:4px 20px}
+.report-index summary{display:flex}
+.report-index a{overflow-wrap:anywhere}
+.report-section{scroll-margin-top:80px}
+}
+
+@media print{.report-index,.report-skip{display:none!important}
+thead{display:table-header-group}
+tr,figure{break-inside:avoid}
+details>summary{break-after:avoid}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}
+}
+
+</style></head>
+<body><a class="report-skip" href="#fix">Skip to results</a><details class="report-index" open><summary>On this page</summary><nav class="report-index-links" aria-label="Report sections"><a href="#fix">What to fix first</a><a href="#document">The document, claim by claim</a><a href="#report-section-3">TL;DR</a><a href="#report-section-4">Problem</a><a href="#report-section-5">Goals</a><a href="#report-section-6">Users</a><a href="#report-section-7">Solution</a><a href="#report-section-8">Assumptions</a><a href="#report-section-9">Non-goals</a><a href="#report-section-10">Appendix: evidence</a><a href="#all">Every claim</a><a href="#badge">Badge</a></nav></details>
 <a class="skip" href="#document">Skip to the annotated document</a>
 <main>
 <div class="counter">
@@ -249,11 +309,11 @@ with Tab, to see its source, the rule that decided it and a fix.</p>
 <article class="doc">
 <h1>PRD: Smart Reminders</h1>
 <p>Owner: Product (Tasks squad) · Status: Draft for review · Last updated: 2026-11-28</p>
-<h2>TL;DR</h2>
+<h2 id="report-section-3">TL;DR</h2>
 <p><span class="c un" id="C1" tabindex="0" aria-describedby="tip-C1">Overdue work is the top reason small teams stop using Taskline.</span><span class="tag un">Unsupported</span> Smart Reminders sends one well-timed nudge per overdue task instead of a noisy daily email. <span class="c as" id="C2" tabindex="0" aria-describedby="tip-C2">Smart Reminders will increase D30 retention by 20%.</span><span class="tag as">Assumption</span></p>
-<h2>Problem</h2>
+<h2 id="report-section-4">Problem</h2>
 <p><span class="c ev" id="C3" tabindex="0" aria-describedby="tip-C3">Overdue tasks grew 35% year over year across active workspaces.</span><span class="tag ev">Evidence</span> <span class="c ev" id="C4" tabindex="0" aria-describedby="tip-C4">Support receives about 140 tickets a month about missed due dates (SUP-1042).</span><span class="tag ev">Evidence</span> <span class="c ev" id="C5" tabindex="0" aria-describedby="tip-C5">In interviews, 7 of 12 customers said they forget to follow up on overdue tasks.</span><span class="tag ev">Evidence</span> <span class="c ev" id="C6" tabindex="0" aria-describedby="tip-C6">One agency owner told us &quot;I only remember a task exists when the client emails me about it&quot; in interview #3.</span><span class="tag ev">Evidence</span> <span class="c un" id="C7" tabindex="0" aria-describedby="tip-C7">D30 retention for teams that never set a reminder is 18% (source: metrics.csv).</span><span class="tag un">Unsupported</span> <span class="c ev" id="C8" tabindex="0" aria-describedby="tip-C8">Most users never open the reminder settings page.</span><span class="tag ev">Evidence</span> <span class="c un" id="C9" tabindex="0" aria-describedby="tip-C9">Email reminders have a 41% open rate, so email is clearly not the channel.</span><span class="tag un">Unsupported</span> <span class="c un" id="C10" tabindex="0" aria-describedby="tip-C10">Everyone on the team agrees users hate the current notification settings.</span><span class="tag un">Unsupported</span> <span class="c op" id="C11" tabindex="0" aria-describedby="tip-C11">The current reminder UI is clunky and outdated.</span><span class="tag op">Opinion</span> <span class="c un" id="C12" tabindex="0" aria-describedby="tip-C12">Competitors like Asana and Monday already ship smart reminders, so this is table stakes.</span><span class="tag un">Unsupported</span> <span class="c un" id="C13" tabindex="0" aria-describedby="tip-C13">The market for task tools is growing faster than ever.</span><span class="tag un">Unsupported</span></p>
-<h2>Goals</h2>
+<h2 id="report-section-5">Goals</h2>
 <ul>
 <li><span class="c ev" id="C14" tabindex="0" aria-describedby="tip-C14">Reminders were the most requested feature in the Q3 NPS survey, mentioned by 212 respondents.</span><span class="tag ev">Evidence</span></li>
 <li><span class="c ev" id="C15" tabindex="0" aria-describedby="tip-C15">Customers on the October 14 call said the morning digest is the only email they read every day.</span><span class="tag ev">Evidence</span></li>
@@ -261,9 +321,9 @@ with Tab, to see its source, the rule that decided it and a fix.</p>
 <li><span class="c un" id="C17" tabindex="0" aria-describedby="tip-C17">Enterprise admins asked for reminder escalation rules (SUP-9999).</span><span class="tag un">Unsupported</span></li>
 <li><span class="c as" id="C18" tabindex="0" aria-describedby="tip-C18">Weekly digest emails will reduce support tickets about missed deadlines by half.</span><span class="tag as">Assumption</span></li>
 </ul>
-<h2>Users</h2>
+<h2 id="report-section-6">Users</h2>
 <p>Primary users are team leads at small agencies who juggle many client projects. <span class="c un" id="C19" tabindex="0" aria-describedby="tip-C19">Marco, a freelance designer, said &quot;reminders are the only reason I would pay for Pro&quot;.</span><span class="tag un">Unsupported</span></p>
-<h2>Solution</h2>
+<h2 id="report-section-7">Solution</h2>
 <p>Smart Reminders picks one moment per overdue task, based on when the assignee is usually active. <span class="c op" id="C20" tabindex="0" aria-describedby="tip-C20">I think this is the most elegant way to fix retention.</span><span class="tag op">Opinion</span></p>
 <h3>Requirements</h3>
 <ul>
@@ -271,16 +331,16 @@ with Tab, to see its source, the rule that decided it and a fix.</p>
 <li>R2: WHEN a user snoozes a reminder THE SYSTEM SHALL not send another one for that task within 24 hours.</li>
 <li>R3: Admins can turn Smart Reminders off per workspace.</li>
 </ul>
-<h2>Assumptions</h2>
+<h2 id="report-section-8">Assumptions</h2>
 <ul>
 <li><span class="c as" id="C21" tabindex="0" aria-describedby="tip-C21">We believe one nudge per task will feel helpful rather than spammy.</span><span class="tag as">Assumption</span></li>
 <li>Teams that adopt reminders in week one keep using them.</li>
 </ul>
-<h2>Non-goals</h2>
+<h2 id="report-section-9">Non-goals</h2>
 <ul>
 <li>Replacing the existing daily email for users who rely on it.</li>
 </ul>
-<h2>Appendix: evidence</h2>
+<h2 id="report-section-10">Appendix: evidence</h2>
 </article>
 <aside class="panel" aria-label="Source panel">
 <div class="panel-empty"><p><b>Source panel</b></p><p>Hover a highlighted claim or Tab to it.
@@ -291,7 +351,7 @@ Its source, quoted snippet, the rule that fired and a suggested fix show here.</
 </section>
 <section aria-labelledby="all">
 <h2 id="all">Every claim</h2>
-<div class="scroll"><table><thead><tr><th>Claim</th><th class="num">Line</th><th>Class</th><th>Text</th><th>Source</th><th>Rule</th><th>Importance</th></tr></thead><tbody><tr id="row-C1" class="un"><td><a href="#C1">C1</a></td><td class="num mono">7</td><td><span class="tag un">Unsupported</span></td><td class="claim">Overdue work is the top reason small teams stop using Taskline.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C2" class="as"><td><a href="#C2">C2</a></td><td class="num mono">9</td><td><span class="tag as">Assumption</span></td><td class="claim">Smart Reminders will increase D30 retention by 20%.</td><td class="mono">look in metrics.csv:4</td><td class="mono">unsourced-prediction</td><td>high</td></tr><tr id="row-C3" class="ev"><td><a href="#C3">C3</a></td><td class="num mono">13</td><td><span class="tag ev">Evidence</span></td><td class="claim">Overdue tasks grew 35% year over year across active workspaces.</td><td class="mono">metrics.csv:2</td><td class="mono">auto-matched-verified</td><td>high</td></tr><tr id="row-C4" class="ev"><td><a href="#C4">C4</a></td><td class="num mono">14</td><td><span class="tag ev">Evidence</span></td><td class="claim">Support receives about 140 tickets a month about missed due dates (SUP-1042).</td><td class="mono">support-tickets.csv:2</td><td class="mono">explicit-citation-verified</td><td>high</td></tr><tr id="row-C5" class="ev"><td><a href="#C5">C5</a></td><td class="num mono">15</td><td><span class="tag ev">Evidence</span></td><td class="claim">In interviews, 7 of 12 customers said they forget to follow up on overdue tasks.</td><td class="mono">interviews/synthesis.md:7</td><td class="mono">explicit-citation-verified</td><td>high</td></tr><tr id="row-C6" class="ev"><td><a href="#C6">C6</a></td><td class="num mono">16</td><td><span class="tag ev">Evidence</span></td><td class="claim">One agency owner told us &quot;I only remember a task exists when the client emails me about it&quot; in interview #3.</td><td class="mono">interviews/interview-03-dana.md:11</td><td class="mono">explicit-citation-verified</td><td>high</td></tr><tr id="row-C7" class="un"><td><a href="#C7">C7</a></td><td class="num mono">17</td><td><span class="tag un">Unsupported</span></td><td class="claim">D30 retention for teams that never set a reminder is 18% (source: metrics.csv).<span class="issue">Number not found in source metrics.csv:3: 18% (source says 22%)</span></td><td class="mono">metrics.csv:3</td><td class="mono">number-not-in-source</td><td>high</td></tr><tr id="row-C8" class="ev"><td><a href="#C8">C8</a></td><td class="num mono">18</td><td><span class="tag ev">Evidence</span></td><td class="claim">Most users never open the reminder settings page.</td><td class="mono">interviews/interview-03-dana.md:16</td><td class="mono">auto-matched</td><td>high</td></tr><tr id="row-C9" class="un"><td><a href="#C9">C9</a></td><td class="num mono">19</td><td><span class="tag un">Unsupported</span></td><td class="claim">Email reminders have a 41% open rate, so email is clearly not the channel.<span class="issue">Number not found in source metrics.csv:5: 41% (source says 23%)</span></td><td class="mono">metrics.csv:5</td><td class="mono">number-not-in-source</td><td>high</td></tr><tr id="row-C10" class="un"><td><a href="#C10">C10</a></td><td class="num mono">20</td><td><span class="tag un">Unsupported</span></td><td class="claim">Everyone on the team agrees users hate the current notification settings.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C11" class="op"><td><a href="#C11">C11</a></td><td class="num mono">21</td><td><span class="tag op">Opinion</span></td><td class="claim">The current reminder UI is clunky and outdated.</td><td class="mono"></td><td class="mono">evaluative-language</td><td>high</td></tr><tr id="row-C12" class="un"><td><a href="#C12">C12</a></td><td class="num mono">22</td><td><span class="tag un">Unsupported</span></td><td class="claim">Competitors like Asana and Monday already ship smart reminders, so this is table stakes.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C13" class="un"><td><a href="#C13">C13</a></td><td class="num mono">23</td><td><span class="tag un">Unsupported</span></td><td class="claim">The market for task tools is growing faster than ever.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C14" class="ev"><td><a href="#C14">C14</a></td><td class="num mono">27</td><td><span class="tag ev">Evidence</span></td><td class="claim">Reminders were the most requested feature in the Q3 NPS survey, mentioned by 212 respondents.</td><td class="mono">nps-q3-2026.json:5</td><td class="mono">auto-matched-verified</td><td>high</td></tr><tr id="row-C15" class="ev"><td><a href="#C15">C15</a></td><td class="num mono">28</td><td><span class="tag ev">Evidence</span></td><td class="claim">Customers on the October 14 call said the morning digest is the only email they read every day.</td><td class="mono">call-2026-10-14.vtt:5</td><td class="mono">auto-matched</td><td>high</td></tr><tr id="row-C16" class="ev"><td><a href="#C16">C16</a></td><td class="num mono">29</td><td><span class="tag ev">Evidence</span></td><td class="claim">Push notifications get 3x higher engagement than email on mobile (benchmark report).<span class="issue">External source: numbers not checked offline</span></td><td class="mono">https://www.example.com/push-benchmark-2026</td><td class="mono">explicit-citation-external</td><td>high</td></tr><tr id="row-C17" class="un"><td><a href="#C17">C17</a></td><td class="num mono">30</td><td><span class="tag un">Unsupported</span></td><td class="claim">Enterprise admins asked for reminder escalation rules (SUP-9999).<span class="issue">Cited source not found in evidence folder: SUP-9999</span></td><td class="mono"></td><td class="mono">citation-not-found</td><td>high</td></tr><tr id="row-C18" class="as"><td><a href="#C18">C18</a></td><td class="num mono">31</td><td><span class="tag as">Assumption</span></td><td class="claim">Weekly digest emails will reduce support tickets about missed deadlines by half.</td><td class="mono"></td><td class="mono">unsourced-prediction</td><td>high</td></tr><tr id="row-C19" class="un"><td><a href="#C19">C19</a></td><td class="num mono">36</td><td><span class="tag un">Unsupported</span></td><td class="claim">Marco, a freelance designer, said &quot;reminders are the only reason I would pay for Pro&quot;.<span class="issue">Quote not found verbatim in evidence: “reminders are the only reason I would pay for Pro”</span></td><td class="mono">look in interviews/interview-07-marco.md:1</td><td class="mono">quote-not-verbatim</td><td>medium</td></tr><tr id="row-C20" class="op"><td><a href="#C20">C20</a></td><td class="num mono">41</td><td><span class="tag op">Opinion</span></td><td class="claim">I think this is the most elegant way to fix retention.</td><td class="mono"></td><td class="mono">first-person-stance</td><td>medium</td></tr><tr id="row-C21" class="as"><td><a href="#C21">C21</a></td><td class="num mono">51</td><td><span class="tag as">Assumption</span></td><td class="claim">We believe one nudge per task will feel helpful rather than spammy.</td><td class="mono"></td><td class="mono">hedged-language</td><td>medium</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th scope="col">Claim</th><th class="num" scope="col">Line</th><th scope="col">Class</th><th scope="col">Text</th><th scope="col">Source</th><th scope="col">Rule</th><th scope="col">Importance</th></tr></thead><tbody><tr id="row-C1" class="un"><td><a href="#C1">C1</a></td><td class="num mono">7</td><td><span class="tag un">Unsupported</span></td><td class="claim">Overdue work is the top reason small teams stop using Taskline.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C2" class="as"><td><a href="#C2">C2</a></td><td class="num mono">9</td><td><span class="tag as">Assumption</span></td><td class="claim">Smart Reminders will increase D30 retention by 20%.</td><td class="mono">look in metrics.csv:4</td><td class="mono">unsourced-prediction</td><td>high</td></tr><tr id="row-C3" class="ev"><td><a href="#C3">C3</a></td><td class="num mono">13</td><td><span class="tag ev">Evidence</span></td><td class="claim">Overdue tasks grew 35% year over year across active workspaces.</td><td class="mono">metrics.csv:2</td><td class="mono">auto-matched-verified</td><td>high</td></tr><tr id="row-C4" class="ev"><td><a href="#C4">C4</a></td><td class="num mono">14</td><td><span class="tag ev">Evidence</span></td><td class="claim">Support receives about 140 tickets a month about missed due dates (SUP-1042).</td><td class="mono">support-tickets.csv:2</td><td class="mono">explicit-citation-verified</td><td>high</td></tr><tr id="row-C5" class="ev"><td><a href="#C5">C5</a></td><td class="num mono">15</td><td><span class="tag ev">Evidence</span></td><td class="claim">In interviews, 7 of 12 customers said they forget to follow up on overdue tasks.</td><td class="mono">interviews/synthesis.md:7</td><td class="mono">explicit-citation-verified</td><td>high</td></tr><tr id="row-C6" class="ev"><td><a href="#C6">C6</a></td><td class="num mono">16</td><td><span class="tag ev">Evidence</span></td><td class="claim">One agency owner told us &quot;I only remember a task exists when the client emails me about it&quot; in interview #3.</td><td class="mono">interviews/interview-03-dana.md:11</td><td class="mono">explicit-citation-verified</td><td>high</td></tr><tr id="row-C7" class="un"><td><a href="#C7">C7</a></td><td class="num mono">17</td><td><span class="tag un">Unsupported</span></td><td class="claim">D30 retention for teams that never set a reminder is 18% (source: metrics.csv).<span class="issue">Number not found in source metrics.csv:3: 18% (source says 22%)</span></td><td class="mono">metrics.csv:3</td><td class="mono">number-not-in-source</td><td>high</td></tr><tr id="row-C8" class="ev"><td><a href="#C8">C8</a></td><td class="num mono">18</td><td><span class="tag ev">Evidence</span></td><td class="claim">Most users never open the reminder settings page.</td><td class="mono">interviews/interview-03-dana.md:16</td><td class="mono">auto-matched</td><td>high</td></tr><tr id="row-C9" class="un"><td><a href="#C9">C9</a></td><td class="num mono">19</td><td><span class="tag un">Unsupported</span></td><td class="claim">Email reminders have a 41% open rate, so email is clearly not the channel.<span class="issue">Number not found in source metrics.csv:5: 41% (source says 23%)</span></td><td class="mono">metrics.csv:5</td><td class="mono">number-not-in-source</td><td>high</td></tr><tr id="row-C10" class="un"><td><a href="#C10">C10</a></td><td class="num mono">20</td><td><span class="tag un">Unsupported</span></td><td class="claim">Everyone on the team agrees users hate the current notification settings.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C11" class="op"><td><a href="#C11">C11</a></td><td class="num mono">21</td><td><span class="tag op">Opinion</span></td><td class="claim">The current reminder UI is clunky and outdated.</td><td class="mono"></td><td class="mono">evaluative-language</td><td>high</td></tr><tr id="row-C12" class="un"><td><a href="#C12">C12</a></td><td class="num mono">22</td><td><span class="tag un">Unsupported</span></td><td class="claim">Competitors like Asana and Monday already ship smart reminders, so this is table stakes.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C13" class="un"><td><a href="#C13">C13</a></td><td class="num mono">23</td><td><span class="tag un">Unsupported</span></td><td class="claim">The market for task tools is growing faster than ever.</td><td class="mono"></td><td class="mono">no-source</td><td>high</td></tr><tr id="row-C14" class="ev"><td><a href="#C14">C14</a></td><td class="num mono">27</td><td><span class="tag ev">Evidence</span></td><td class="claim">Reminders were the most requested feature in the Q3 NPS survey, mentioned by 212 respondents.</td><td class="mono">nps-q3-2026.json:5</td><td class="mono">auto-matched-verified</td><td>high</td></tr><tr id="row-C15" class="ev"><td><a href="#C15">C15</a></td><td class="num mono">28</td><td><span class="tag ev">Evidence</span></td><td class="claim">Customers on the October 14 call said the morning digest is the only email they read every day.</td><td class="mono">call-2026-10-14.vtt:5</td><td class="mono">auto-matched</td><td>high</td></tr><tr id="row-C16" class="ev"><td><a href="#C16">C16</a></td><td class="num mono">29</td><td><span class="tag ev">Evidence</span></td><td class="claim">Push notifications get 3x higher engagement than email on mobile (benchmark report).<span class="issue">External source: numbers not checked offline</span></td><td class="mono">https://www.example.com/push-benchmark-2026</td><td class="mono">explicit-citation-external</td><td>high</td></tr><tr id="row-C17" class="un"><td><a href="#C17">C17</a></td><td class="num mono">30</td><td><span class="tag un">Unsupported</span></td><td class="claim">Enterprise admins asked for reminder escalation rules (SUP-9999).<span class="issue">Cited source not found in evidence folder: SUP-9999</span></td><td class="mono"></td><td class="mono">citation-not-found</td><td>high</td></tr><tr id="row-C18" class="as"><td><a href="#C18">C18</a></td><td class="num mono">31</td><td><span class="tag as">Assumption</span></td><td class="claim">Weekly digest emails will reduce support tickets about missed deadlines by half.</td><td class="mono"></td><td class="mono">unsourced-prediction</td><td>high</td></tr><tr id="row-C19" class="un"><td><a href="#C19">C19</a></td><td class="num mono">36</td><td><span class="tag un">Unsupported</span></td><td class="claim">Marco, a freelance designer, said &quot;reminders are the only reason I would pay for Pro&quot;.<span class="issue">Quote not found verbatim in evidence: “reminders are the only reason I would pay for Pro”</span></td><td class="mono">look in interviews/interview-07-marco.md:1</td><td class="mono">quote-not-verbatim</td><td>medium</td></tr><tr id="row-C20" class="op"><td><a href="#C20">C20</a></td><td class="num mono">41</td><td><span class="tag op">Opinion</span></td><td class="claim">I think this is the most elegant way to fix retention.</td><td class="mono"></td><td class="mono">first-person-stance</td><td>medium</td></tr><tr id="row-C21" class="as"><td><a href="#C21">C21</a></td><td class="num mono">51</td><td><span class="tag as">Assumption</span></td><td class="claim">We believe one nudge per task will feel helpful rather than spammy.</td><td class="mono"></td><td class="mono">hedged-language</td><td>medium</td></tr></tbody></table></div>
 </section>
 <section aria-labelledby="badge">
 <h2 id="badge">Badge</h2>
