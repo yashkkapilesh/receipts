@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "receipts",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/receipts",
+          "rules": [
+            {
+              "id": "citation-not-found",
+              "shortDescription": {
+                "text": "The cited ticket/file/interview is not in the evidence folder."
+              }
+            },
+            {
+              "id": "evaluative-language",
+              "shortDescription": {
+                "text": "Subjective / evaluative wording."
+              }
+            },
+            {
+              "id": "first-person-stance",
+              "shortDescription": {
+                "text": "Personal opinion."
+              }
+            },
+            {
+              "id": "hedged-language",
+              "shortDescription": {
+                "text": "Hedged claim: an assumption to validate."
+              }
+            },
+            {
+              "id": "no-source",
+              "shortDescription": {
+                "text": "Factual-sounding claim with no citation or matching evidence."
+              }
+            },
+            {
+              "id": "number-not-in-source",
+              "shortDescription": {
+                "text": "The claim's number does not appear in the linked source."
+              }
+            },
+            {
+              "id": "quote-not-verbatim",
+              "shortDescription": {
+                "text": "Quoted text does not appear verbatim in the evidence."
+              }
+            },
+            {
+              "id": "unsourced-prediction",
+              "shortDescription": {
+                "text": "Causal prediction without a source."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "no-source",
+          "level": "warning",
+          "message": {
+            "text": "[Unsupported] Overdue work is the top reason small teams stop using Taskline. Suggestion: Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe overdue work is the top reason small teams stop using Taskline.'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C1"
+          }
+        },
+        {
+          "ruleId": "unsourced-prediction",
+          "level": "note",
+          "message": {
+            "text": "[Assumption] Smart Reminders will increase D30 retention by 20%. Suggestion: Make it testable: 'We expect Smart Reminders will increase D30 retention by 20%; we will validate this with <metric> by <date>.' Possible source: metrics.csv:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Assumption",
+            "importance": "high",
+            "claimId": "C2"
+          }
+        },
+        {
+          "ruleId": "number-not-in-source",
+          "level": "error",
+          "message": {
+            "text": "[Unsupported] D30 retention for teams that never set a reminder is 18% (source: metrics.csv). — number not found in source metrics.csv:3: 18% (source says 22%) Suggestion: Update the number to match the source, or cite the source that contains it. Checked: metrics.csv:3."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C7"
+          }
+        },
+        {
+          "ruleId": "number-not-in-source",
+          "level": "error",
+          "message": {
+            "text": "[Unsupported] Email reminders have a 41% open rate, so email is clearly not the channel. — number not found in source metrics.csv:5: 41% (source says 23%) Suggestion: Update the number to match the source, or cite the source that contains it. Checked: metrics.csv:5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C9"
+          }
+        },
+        {
+          "ruleId": "no-source",
+          "level": "warning",
+          "message": {
+            "text": "[Unsupported] Everyone on the team agrees users hate the current notification settings. Suggestion: Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe everyone on the team agrees users hate the current notification settings.' Replace absolute words (everyone/never) with a measured share, e.g. 'N of M interviewees'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C10"
+          }
+        },
+        {
+          "ruleId": "evaluative-language",
+          "level": "note",
+          "message": {
+            "text": "[Opinion] The current reminder UI is clunky and outdated. Suggestion: Label it as opinion ('In my view, …') or back it with user evidence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Opinion",
+            "importance": "high",
+            "claimId": "C11"
+          }
+        },
+        {
+          "ruleId": "no-source",
+          "level": "warning",
+          "message": {
+            "text": "[Unsupported] Competitors like Asana and Monday already ship smart reminders, so this is table stakes. Suggestion: Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe competitors like Asana and Monday already ship smart reminders, so this is table stakes.'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C12"
+          }
+        },
+        {
+          "ruleId": "no-source",
+          "level": "warning",
+          "message": {
+            "text": "[Unsupported] The market for task tools is growing faster than ever. Suggestion: Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe the market for task tools is growing faster than ever.'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C13"
+          }
+        },
+        {
+          "ruleId": "citation-not-found",
+          "level": "error",
+          "message": {
+            "text": "[Unsupported] Enterprise admins asked for reminder escalation rules (SUP-9999). — cited source not found in evidence folder: SUP-9999 Suggestion: Add the cited ticket/file to the evidence folder or fix the reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "high",
+            "claimId": "C17"
+          }
+        },
+        {
+          "ruleId": "unsourced-prediction",
+          "level": "note",
+          "message": {
+            "text": "[Assumption] Weekly digest emails will reduce support tickets about missed deadlines by half. Suggestion: Make it testable: 'We expect weekly digest emails will reduce support tickets about missed deadlines by half; we will validate this with <metric> by <date>.'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Assumption",
+            "importance": "high",
+            "claimId": "C18"
+          }
+        },
+        {
+          "ruleId": "quote-not-verbatim",
+          "level": "error",
+          "message": {
+            "text": "[Unsupported] Marco, a freelance designer, said \"reminders are the only reason I would pay for Pro\". — quote not found verbatim in evidence: “reminders are the only reason I would pay for Pro” Suggestion: Paste the exact quote from the transcript/notes and cite the interview id."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Unsupported",
+            "importance": "medium",
+            "claimId": "C19"
+          }
+        },
+        {
+          "ruleId": "first-person-stance",
+          "level": "note",
+          "message": {
+            "text": "[Opinion] I think this is the most elegant way to fix retention. Suggestion: Label it as opinion ('In my view, …') or back it with user evidence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Opinion",
+            "importance": "medium",
+            "claimId": "C20"
+          }
+        },
+        {
+          "ruleId": "hedged-language",
+          "level": "note",
+          "message": {
+            "text": "[Assumption] We believe one nudge per task will feel helpful rather than spammy. Suggestion: Fine as an assumption; list it in Risks & Assumptions with a test."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prd-smart-reminders.md"
+                },
+                "region": {
+                  "startLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "label": "Assumption",
+            "importance": "medium",
+            "claimId": "C21"
+          }
+        }
+      ]
+    }
+  ]
+}

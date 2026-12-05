@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Evidence Score 38% backed">
+<title>Evidence Score: 38% backed</title>
+<rect width="1200" height="630" fill="#0d1117"/>
+<rect x="0" y="0" width="1200" height="8" fill="#f0883e"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="80" y="96" font-size="30" font-weight="700" fill="#8b949e">🧾 Show me the receipts</text>
+<text x="80" y="150" font-size="38" font-weight="700" fill="#f0f6fc">PRD: Smart Reminders</text>
+<text x="80" y="320" font-size="150" font-weight="800" fill="#f0883e">38%</text>
+<text x="439" y="318" font-size="44" font-weight="700" fill="#f0f6fc">backed</text>
+<text x="439" y="262" font-size="24" fill="#8b949e">Evidence Score</text>
+<text x="1120" y="250" font-size="26" fill="#c9d1d9" text-anchor="end">8 of 21 claims backed</text>
+<text x="1120" y="290" font-size="26" fill="#c9d1d9" text-anchor="end">weighted 42%</text>
+<text x="1120" y="330" font-size="26" fill="#ff7b72" text-anchor="end">8 unsupported</text>
+<rect x="80" y="400" width="1040" height="28" rx="6" fill="#30363d"/>
+<rect x="80.0" y="400" width="396.2" height="28" fill="#1a7f37"/><rect x="476.2" y="400" width="148.6" height="28" fill="#b35900"/><rect x="624.8" y="400" width="99.0" height="28" fill="#6f42c1"/><rect x="723.8" y="400" width="396.2" height="28" fill="#cf222e"/>
+<rect x="80" y="462" width="18" height="18" rx="4" fill="#1a7f37"/><text x="108" y="477" font-size="22" fill="#c9d1d9">Evidence 8</text><rect x="340" y="462" width="18" height="18" rx="4" fill="#b35900"/><text x="368" y="477" font-size="22" fill="#c9d1d9">Assumption 3</text><rect x="600" y="462" width="18" height="18" rx="4" fill="#6f42c1"/><text x="628" y="477" font-size="22" fill="#c9d1d9">Opinion 2</text><rect x="860" y="462" width="18" height="18" rx="4" fill="#cf222e"/><text x="888" y="477" font-size="22" fill="#c9d1d9">Unsupported 8</text>
+<text x="80" y="580" font-size="22" fill="#8b949e">receipts · evidence-graded PRDs · github.com/yashkkapilesh/receipts</text>
+</g>
+</svg>

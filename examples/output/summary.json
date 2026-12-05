@@ -1,0 +1,14 @@
+{
+  "documents": [
+    {
+      "document": "prd-smart-reminders.md",
+      "name": "prd-smart-reminders",
+      "evidence_score": 38.1,
+      "weighted_score": 42.1,
+      "backed": 8,
+      "total": 21,
+      "unsupported": 8
+    }
+  ],
+  "lowest_score": 38.1
+}

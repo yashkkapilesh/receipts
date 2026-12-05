@@ -1,0 +1,41 @@
+# Copy to .github/workflows/receipts.yml in your repo.
+# Grades PRDs changed in a pull request, writes a job summary, uploads the HTML
+# report, and fails the check if any PRD is less than 40% backed.
+name: PRD evidence gate
+
+on:
+  pull_request:
+    paths:
+      - "docs/**/*.md"
+      - "research/**"
+
+permissions:
+  contents: read
+
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Evidence gate
+        id: receipts
+        # Pin to a full commit SHA of this repo for supply-chain safety.
+        uses: yashkkapilesh/receipts@v0.1.0
+        with:
+          paths: "docs/prd/*.md"
+          evidence: research
+          fail-under: "40"
+
+      - name: Print score
+        if: always()
+        env:
+          SCORE: ${{ steps.receipts.outputs.score }}
+        run: echo "Lowest Evidence Score $SCORE%"
+
+      # Optional: show findings inline in the PR "Files changed" tab via code scanning.
+      # Needs `security-events: write` permission on this job.
+      # - uses: github/codeql-action/upload-sarif@ff0a06e83cb2de871e5a09832bc6a81e7276941f # v3.28.18
+      #   if: always()
+      #   with:
+      #     sarif_file: receipts-report/receipts.sarif

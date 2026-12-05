@@ -1,0 +1,667 @@
+{
+  "tool": "receipts",
+  "version": "0.1.0",
+  "schema": 1,
+  "document": "prd-smart-reminders.md",
+  "title": "PRD: Smart Reminders",
+  "score": {
+    "evidence_score": 38.1,
+    "weighted_score": 42.1,
+    "backed": 8,
+    "total": 21,
+    "counts": {
+      "Evidence": 8,
+      "Assumption": 3,
+      "Opinion": 2,
+      "Unsupported": 8
+    }
+  },
+  "badge": {
+    "url": "https://img.shields.io/badge/Evidence%20Score-38%25%20backed-orange",
+    "markdown": "![Evidence Score: 38% backed](https://img.shields.io/badge/Evidence%20Score-38%25%20backed-orange)"
+  },
+  "evidence": {
+    "dir": "research",
+    "files": 7
+  },
+  "settings": {
+    "min_match": 0.35,
+    "strict": false
+  },
+  "llm_note": "",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Overdue work is the top reason small teams stop using Taskline.",
+      "line": 7,
+      "section": "TL;DR",
+      "triggers": [
+        "causal"
+      ],
+      "weight": 1.5,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "no-source",
+      "reason": "Factual-sounding claim with no citation or matching evidence.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe overdue work is the top reason small teams stop using Taskline.'",
+      "llm": null
+    },
+    {
+      "id": "C2",
+      "text": "Smart Reminders will increase D30 retention by 20%.",
+      "line": 9,
+      "section": "TL;DR",
+      "triggers": [
+        "quantity",
+        "causal"
+      ],
+      "weight": 1.5,
+      "importance": "high",
+      "label": "Assumption",
+      "rule": "unsourced-prediction",
+      "reason": "Predicts an outcome without a source; treat as a hypothesis to test.",
+      "citations": [],
+      "links": [
+        {
+          "file": "metrics.csv",
+          "line": 4,
+          "snippet": "metric: d30_retention; segment: teams with at least one reminder; value: 31%; period: 2026-Q3 cohorts; source: warehouse.retention",
+          "method": "suggested",
+          "score": 0.353,
+          "verified": false
+        }
+      ],
+      "numbers": [
+        "20%"
+      ],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Make it testable: 'We expect Smart Reminders will increase D30 retention by 20%; we will validate this with <metric> by <date>.' Possible source: metrics.csv:4.",
+      "llm": null
+    },
+    {
+      "id": "C3",
+      "text": "Overdue tasks grew 35% year over year across active workspaces.",
+      "line": 13,
+      "section": "Problem",
+      "triggers": [
+        "quantity"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "auto-matched-verified",
+      "reason": "Matching passage found and every number in the claim appears in it.",
+      "citations": [],
+      "links": [
+        {
+          "file": "metrics.csv",
+          "line": 2,
+          "snippet": "metric: overdue_tasks_yoy_growth; segment: all active workspaces; value: 35%; period: 2025-Q3 to 2026-Q3; source: warehouse.tasks_daily",
+          "method": "auto",
+          "score": 0.516,
+          "verified": true
+        }
+      ],
+      "numbers": [
+        "35%"
+      ],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Backed by metrics.csv:2; add an explicit citation so readers can check it.",
+      "llm": null
+    },
+    {
+      "id": "C4",
+      "text": "Support receives about 140 tickets a month about missed due dates (SUP-1042).",
+      "line": 14,
+      "section": "Problem",
+      "triggers": [
+        "quantity"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "explicit-citation-verified",
+      "reason": "Cited source found in the evidence folder and numbers match.",
+      "citations": [
+        {
+          "kind": "ticket",
+          "value": "SUP-1042",
+          "resolved": ""
+        }
+      ],
+      "links": [
+        {
+          "file": "support-tickets.csv",
+          "line": 2,
+          "snippet": "ticket_id: SUP-1042; subject: Missed due dates / no reminder; tag: reminders; monthly_volume: 140; excerpt: Customer missed a client deadline because the reminder never showed up on mobile.",
+          "method": "explicit",
+          "score": 0.0,
+          "verified": true
+        }
+      ],
+      "numbers": [
+        "140"
+      ],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "",
+      "llm": null
+    },
+    {
+      "id": "C5",
+      "text": "In interviews, 7 of 12 customers said they forget to follow up on overdue tasks.",
+      "line": 15,
+      "section": "Problem",
+      "triggers": [
+        "quantity",
+        "user-need"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "explicit-citation-verified",
+      "reason": "Cited source found in the evidence folder.",
+      "citations": [
+        {
+          "kind": "footnote",
+          "value": "1",
+          "resolved": "Interview synthesis, research/interviews/synthesis.md"
+        },
+        {
+          "kind": "file",
+          "value": "research/interviews/synthesis.md",
+          "resolved": ""
+        }
+      ],
+      "links": [
+        {
+          "file": "interviews/synthesis.md",
+          "line": 7,
+          "snippet": "7 of 12 customers said they forget to follow up on overdue tasks until a client chases them. 5 of 12 customers said the daily email has too many tasks to be useful. Mobile-first users said email reminders arrive too lat…",
+          "method": "explicit",
+          "score": 0.0,
+          "verified": true
+        }
+      ],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "",
+      "llm": null
+    },
+    {
+      "id": "C6",
+      "text": "One agency owner told us \"I only remember a task exists when the client emails me about it\" in interview #3.",
+      "line": 16,
+      "section": "Problem",
+      "triggers": [
+        "quote"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "explicit-citation-verified",
+      "reason": "Cited source found in the evidence folder.",
+      "citations": [
+        {
+          "kind": "interview",
+          "value": "3",
+          "resolved": ""
+        }
+      ],
+      "links": [
+        {
+          "file": "interviews/interview-03-dana.md",
+          "line": 11,
+          "snippet": "\"I only remember a task exists when the client emails me about it.\" \"The daily email is a wall of text. I stopped reading it in the first month.\"",
+          "method": "explicit",
+          "score": 0.0,
+          "verified": true
+        }
+      ],
+      "numbers": [],
+      "quotes": [
+        "I only remember a task exists when the client emails me about it"
+      ],
+      "issues": [],
+      "suggestion": "",
+      "llm": null
+    },
+    {
+      "id": "C7",
+      "text": "D30 retention for teams that never set a reminder is 18% (source: metrics.csv).",
+      "line": 17,
+      "section": "Problem",
+      "triggers": [
+        "quantity",
+        "universal"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "number-not-in-source",
+      "reason": "Cited source does not contain the claimed number.",
+      "citations": [
+        {
+          "kind": "file",
+          "value": "metrics.csv",
+          "resolved": ""
+        },
+        {
+          "kind": "source",
+          "value": "metrics.csv",
+          "resolved": ""
+        }
+      ],
+      "links": [
+        {
+          "file": "metrics.csv",
+          "line": 3,
+          "snippet": "metric: d30_retention; segment: teams that never set a reminder; value: 22%; period: 2026-Q3 cohorts; source: warehouse.retention",
+          "method": "explicit",
+          "score": 0.0,
+          "verified": false
+        }
+      ],
+      "numbers": [
+        "18%"
+      ],
+      "quotes": [],
+      "issues": [
+        "number not found in source metrics.csv:3: 18% (source says 22%)"
+      ],
+      "suggestion": "Update the number to match the source, or cite the source that contains it. Checked: metrics.csv:3.",
+      "llm": null
+    },
+    {
+      "id": "C8",
+      "text": "Most users never open the reminder settings page.",
+      "line": 18,
+      "section": "Problem",
+      "triggers": [
+        "universal"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "auto-matched",
+      "reason": "Matching passage found in the evidence folder.",
+      "citations": [],
+      "links": [
+        {
+          "file": "interviews/interview-03-dana.md",
+          "line": 16,
+          "snippet": "She has never opened the reminder settings page and did not know reminders could be customised.",
+          "method": "auto",
+          "score": 0.832,
+          "verified": true
+        }
+      ],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Backed by interviews/interview-03-dana.md:16; add an explicit citation so readers can check it.",
+      "llm": null
+    },
+    {
+      "id": "C9",
+      "text": "Email reminders have a 41% open rate, so email is clearly not the channel.",
+      "line": 19,
+      "section": "Problem",
+      "triggers": [
+        "quantity",
+        "evaluative"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "number-not-in-source",
+      "reason": "Related source found, but it does not contain the claimed number.",
+      "citations": [],
+      "links": [
+        {
+          "file": "metrics.csv",
+          "line": 5,
+          "snippet": "metric: email_reminder_open_rate; segment: all users; value: 23%; period: last 90 days; source: email provider export",
+          "method": "auto",
+          "score": 0.368,
+          "verified": false
+        }
+      ],
+      "numbers": [
+        "41%"
+      ],
+      "quotes": [],
+      "issues": [
+        "number not found in source metrics.csv:5: 41% (source says 23%)"
+      ],
+      "suggestion": "Update the number to match the source, or cite the source that contains it. Checked: metrics.csv:5.",
+      "llm": null
+    },
+    {
+      "id": "C10",
+      "text": "Everyone on the team agrees users hate the current notification settings.",
+      "line": 20,
+      "section": "Problem",
+      "triggers": [
+        "user-need",
+        "universal"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "no-source",
+      "reason": "Factual-sounding claim with no citation or matching evidence.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe everyone on the team agrees users hate the current notification settings.' Replace absolute words (everyone/never) with a measured share, e.g. 'N of M interviewees'.",
+      "llm": null
+    },
+    {
+      "id": "C11",
+      "text": "The current reminder UI is clunky and outdated.",
+      "line": 21,
+      "section": "Problem",
+      "triggers": [
+        "evaluative"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Opinion",
+      "rule": "evaluative-language",
+      "reason": "Subjective / evaluative wording.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Label it as opinion ('In my view, …') or back it with user evidence.",
+      "llm": null
+    },
+    {
+      "id": "C12",
+      "text": "Competitors like Asana and Monday already ship smart reminders, so this is table stakes.",
+      "line": 22,
+      "section": "Problem",
+      "triggers": [
+        "market"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "no-source",
+      "reason": "Factual-sounding claim with no citation or matching evidence.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe competitors like Asana and Monday already ship smart reminders, so this is table stakes.'",
+      "llm": null
+    },
+    {
+      "id": "C13",
+      "text": "The market for task tools is growing faster than ever.",
+      "line": 23,
+      "section": "Problem",
+      "triggers": [
+        "comparative",
+        "market"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "no-source",
+      "reason": "Factual-sounding claim with no citation or matching evidence.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Add a source (quote, metric or ticket) or rephrase as an assumption: 'We believe the market for task tools is growing faster than ever.'",
+      "llm": null
+    },
+    {
+      "id": "C14",
+      "text": "Reminders were the most requested feature in the Q3 NPS survey, mentioned by 212 respondents.",
+      "line": 27,
+      "section": "Goals",
+      "triggers": [
+        "quantity",
+        "comparative"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "auto-matched-verified",
+      "reason": "Matching passage found and every number in the claim appears in it.",
+      "citations": [],
+      "links": [
+        {
+          "file": "nps-q3-2026.json",
+          "line": 5,
+          "snippet": "survey: NPS Q3 2026; responses: 1840; feature_requests; feature: Smart reminders for overdue tasks; mentions: 212; rank: 1",
+          "method": "auto",
+          "score": 0.803,
+          "verified": true
+        }
+      ],
+      "numbers": [
+        "212"
+      ],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Backed by nps-q3-2026.json:5; add an explicit citation so readers can check it.",
+      "llm": null
+    },
+    {
+      "id": "C15",
+      "text": "Customers on the October 14 call said the morning digest is the only email they read every day.",
+      "line": 28,
+      "section": "Goals",
+      "triggers": [
+        "user-need"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "auto-matched",
+      "reason": "Matching passage found in the evidence folder.",
+      "citations": [],
+      "links": [
+        {
+          "file": "call-2026-10-14.vtt",
+          "line": 5,
+          "snippet": "Interviewer: How do you keep track of what is due each day? Customer: Honestly the morning digest is the only email I read every day. Customer: Everything else from Taskline goes straight to a folder I never open.",
+          "method": "auto",
+          "score": 0.543,
+          "verified": true
+        }
+      ],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Backed by call-2026-10-14.vtt:5; add an explicit citation so readers can check it.",
+      "llm": null
+    },
+    {
+      "id": "C16",
+      "text": "Push notifications get 3x higher engagement than email on mobile (benchmark report).",
+      "line": 29,
+      "section": "Goals",
+      "triggers": [
+        "quantity"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Evidence",
+      "rule": "explicit-citation-external",
+      "reason": "Author cites an external source (url); not verified offline.",
+      "citations": [
+        {
+          "kind": "url",
+          "value": "https://www.example.com/push-benchmark-2026",
+          "resolved": ""
+        }
+      ],
+      "links": [
+        {
+          "file": "https://www.example.com/push-benchmark-2026",
+          "line": 0,
+          "snippet": "https://www.example.com/push-benchmark-2026",
+          "method": "external",
+          "score": 0.0,
+          "verified": false
+        }
+      ],
+      "numbers": [
+        "3x"
+      ],
+      "quotes": [],
+      "issues": [
+        "external source: numbers not checked offline"
+      ],
+      "suggestion": "Cited externally; copy the key excerpt into your research folder so it can be verified offline.",
+      "llm": null
+    },
+    {
+      "id": "C17",
+      "text": "Enterprise admins asked for reminder escalation rules (SUP-9999).",
+      "line": 30,
+      "section": "Goals",
+      "triggers": [
+        "user-need"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Unsupported",
+      "rule": "citation-not-found",
+      "reason": "The cited ticket/file/interview is not in the evidence folder.",
+      "citations": [
+        {
+          "kind": "ticket",
+          "value": "SUP-9999",
+          "resolved": ""
+        }
+      ],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [
+        "cited source not found in evidence folder: SUP-9999"
+      ],
+      "suggestion": "Add the cited ticket/file to the evidence folder or fix the reference.",
+      "llm": null
+    },
+    {
+      "id": "C18",
+      "text": "Weekly digest emails will reduce support tickets about missed deadlines by half.",
+      "line": 31,
+      "section": "Goals",
+      "triggers": [
+        "quantity",
+        "causal"
+      ],
+      "weight": 2.0,
+      "importance": "high",
+      "label": "Assumption",
+      "rule": "unsourced-prediction",
+      "reason": "Predicts an outcome without a source; treat as a hypothesis to test.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Make it testable: 'We expect weekly digest emails will reduce support tickets about missed deadlines by half; we will validate this with <metric> by <date>.'",
+      "llm": null
+    },
+    {
+      "id": "C19",
+      "text": "Marco, a freelance designer, said \"reminders are the only reason I would pay for Pro\".",
+      "line": 36,
+      "section": "Users",
+      "triggers": [
+        "quote"
+      ],
+      "weight": 1.0,
+      "importance": "medium",
+      "label": "Unsupported",
+      "rule": "quote-not-verbatim",
+      "reason": "Quoted text does not appear in any evidence file.",
+      "citations": [],
+      "links": [
+        {
+          "file": "interviews/interview-07-marco.md",
+          "line": 1,
+          "snippet": "Interview 7: Marco, freelance designer (solo)",
+          "method": "suggested",
+          "score": 0.381,
+          "verified": false
+        }
+      ],
+      "numbers": [],
+      "quotes": [
+        "reminders are the only reason I would pay for Pro"
+      ],
+      "issues": [
+        "quote not found verbatim in evidence: “reminders are the only reason I would pay for Pro”"
+      ],
+      "suggestion": "Paste the exact quote from the transcript/notes and cite the interview id.",
+      "llm": null
+    },
+    {
+      "id": "C20",
+      "text": "I think this is the most elegant way to fix retention.",
+      "line": 41,
+      "section": "Solution",
+      "triggers": [
+        "evaluative",
+        "stance"
+      ],
+      "weight": 1.0,
+      "importance": "medium",
+      "label": "Opinion",
+      "rule": "first-person-stance",
+      "reason": "Stated as a personal view.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Label it as opinion ('In my view, …') or back it with user evidence.",
+      "llm": null
+    },
+    {
+      "id": "C21",
+      "text": "We believe one nudge per task will feel helpful rather than spammy.",
+      "line": 51,
+      "section": "Assumptions",
+      "triggers": [
+        "comparative",
+        "hedged"
+      ],
+      "weight": 1.0,
+      "importance": "medium",
+      "label": "Assumption",
+      "rule": "hedged-language",
+      "reason": "Hedged wording signals a belief, not a fact.",
+      "citations": [],
+      "links": [],
+      "numbers": [],
+      "quotes": [],
+      "issues": [],
+      "suggestion": "Fine as an assumption; list it in Risks & Assumptions with a test.",
+      "llm": null
+    }
+  ]
+}

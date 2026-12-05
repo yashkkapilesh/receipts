@@ -1,0 +1,9 @@
+{
+  "survey": "NPS Q3 2026",
+  "responses": 1840,
+  "feature_requests": [
+    {"feature": "Smart reminders for overdue tasks", "mentions": 212, "rank": 1},
+    {"feature": "Gantt chart view", "mentions": 147, "rank": 2},
+    {"feature": "Time tracking", "mentions": 96, "rank": 3}
+  ]
+}

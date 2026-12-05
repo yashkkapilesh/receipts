@@ -1,0 +1,33 @@
+name: New rule or evidence source
+description: Propose a claim pattern, hedge/opinion phrase, citation format or evidence file type
+labels: ["rule"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Claim extraction pattern
+        - Hedge (Assumption) phrase
+        - Opinion / evaluative phrase
+        - Non-claim (skip) pattern
+        - Citation format (ticket ids, interview ids, ...)
+        - Evidence file type
+        - Section weight
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example sentences
+      description: At least two that SHOULD match and one that should NOT.
+    validations:
+      required: true
+  - type: input
+    id: regex
+    attributes:
+      label: Suggested regex (optional)
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does this matter for PRD reviews?

@@ -1,0 +1,7 @@
+metric,segment,value,period,source
+overdue_tasks_yoy_growth,all active workspaces,35%,2025-Q3 to 2026-Q3,warehouse.tasks_daily
+d30_retention,teams that never set a reminder,22%,2026-Q3 cohorts,warehouse.retention
+d30_retention,teams with at least one reminder,31%,2026-Q3 cohorts,warehouse.retention
+email_reminder_open_rate,all users,23%,last 90 days,email provider export
+reminder_settings_page_visits,weekly active users,4% of users ever open the reminder settings page,last 90 days,product analytics
+push_opt_in_rate,mobile users,58%,last 90 days,product analytics

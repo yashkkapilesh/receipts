@@ -1,0 +1,5 @@
+ticket_id,subject,tag,monthly_volume,excerpt
+SUP-1042,Missed due dates / no reminder,reminders,140,"Customer missed a client deadline because the reminder never showed up on mobile."
+SUP-1107,Too many notification emails,notifications,38,"We get a daily email with 40 tasks in it and nobody reads it anymore."
+SUP-1188,Cannot find reminder settings,settings,22,"Where do I change when reminders are sent? I looked everywhere."
+SUP-1203,Export to CSV broken,export,9,"Export button spins forever on large projects."

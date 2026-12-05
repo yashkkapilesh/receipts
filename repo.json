@@ -1,0 +1,6 @@
+{
+  "name": "receipts",
+  "description": "Show me the receipts: an evidence-graded PRD. Tags every claim Evidence / Assumption / Opinion / Unsupported, links it to a quote, metric or ticket in your research folder, catches wrong numbers and fake quotes, and gives you an 'Evidence Score: 34% backed' badge. Local CLI + GitHub Action + Agent Skill.",
+  "topics": ["product-management", "prd", "evidence", "fact-checking", "claims", "user-research", "github-action", "agent-skills", "cli", "python", "product-requirements", "decision-making"],
+  "homepage": ""
+}
