@@ -268,16 +268,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md
 
 Free, local-first, deterministic tools for product people:
 
-- [momtest-lint](https://github.com/yashkkapilesh/momtest-lint)
-- [contradiction-miner](https://github.com/yashkkapilesh/contradiction-miner)
-- [pulse](https://github.com/yashkkapilesh/pulse)
-- [churn-autopsy](https://github.com/yashkkapilesh/churn-autopsy)
-- [interview-copilot](https://github.com/yashkkapilesh/interview-copilot)
-- [prdroast](https://github.com/yashkkapilesh/prdroast)
-- [reqlint](https://github.com/yashkkapilesh/reqlint)
-- [spec-bridge](https://github.com/yashkkapilesh/spec-bridge)
-- [receipts](https://github.com/yashkkapilesh/receipts) (you are here)
-- [edge-oracle](https://github.com/yashkkapilesh/edge-oracle)
+- [momtest-lint](https://github.com/yashkkapilesh/momtest-lint): grades the interviewer, not the interview: a deterministic Interviewer Score for customer-interview transcripts
+- [contradiction-miner](https://github.com/yashkkapilesh/contradiction-miner): research synthesis that surfaces disagreement (tensions backed by verified quotes) instead of averaging it away
+- [pulse](https://github.com/yashkkapilesh/pulse): what the internet said about your product in the last 30 days, as a weekly digest
+- [churn-autopsy](https://github.com/yashkkapilesh/churn-autopsy): a cause-of-death certificate and coroner's report for every customer you lost
+- [interview-copilot](https://github.com/yashkkapilesh/interview-copilot): a quiet Chrome side-panel co-pilot for live interviews, with a coverage heatmap
+- [prdroast](https://github.com/yashkkapilesh/prdroast): roast my PRD: a deterministic 12-dimension critic with a shareable score card
+- [reqlint](https://github.com/yashkkapilesh/reqlint): ESLint for requirements: 25 EARS/INCOSE rules, SARIF, GitHub Action and VS Code extension
+- [spec-bridge](https://github.com/yashkkapilesh/spec-bridge): compiles a PRD into GitHub Spec Kit / OpenSpec specs with EARS criteria and a gap report
+- [receipts](https://github.com/yashkkapilesh/receipts): **this repo**
+- [edge-oracle](https://github.com/yashkkapilesh/edge-oracle): the unhappy-path generator: turns a user story into a ranked edge-case matrix and Gherkin
 
 If receipts saved you from shipping a PRD built on a wrong number, a ⭐ helps other PMs find it.
 
