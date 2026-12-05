@@ -1,8 +1,8 @@
 """Self-contained annotated HTML report (no JavaScript, strict CSP).
 
-Layout: a pale pink counter holding the finding and the till receipt (one line per claim,
-margin notes beside the unsupported ones), then the fixes grouped by meaning, the annotated
-document with a source panel that follows hover and keyboard focus, every claim as a table,
+Layout: a pale pink counter holding the finding, the till receipt (one line per claim) and,
+from 1100px, the fixes grouped by meaning beside it. Below 1100px the fixes follow on white and
+the receipt carries margin notes instead. Then the annotated document with a source panel that follows hover and keyboard focus, every claim as a table,
 the badge snippet and the family footer.
 """
 
@@ -44,10 +44,15 @@ DESCRIPTIONS = {
 
 # Unsupported claims grouped by what is wrong, in the order a reviewer should fix them.
 GROUPS = (
-    ("number-not-in-source", "Numbers that differ from their source"),
-    ("citation-not-found", "Citations that point nowhere"),
-    ("quote-not-verbatim", "Quotes not found word for word"),
-    ("no-source", "Claims with no source at all"),
+    ("number-not-in-source", "Numbers that differ from their source",
+     "Change the number to match the source, or cite the source that contains it."),
+    ("citation-not-found", "Citations that point nowhere",
+     "Add the cited ticket or file to the evidence folder, or fix the reference."),
+    ("quote-not-verbatim", "Quotes not found word for word",
+     "Paste the exact words from the transcript or notes and cite the interview."),
+    ("no-source", "Claims with no source at all",
+     "Add a source (a quote, metric or ticket), or reword the claim as an assumption: "
+     "\u201cWe believe \u2026\u201d."),
 )
 
 # Light and dark tokens. Text variants of the class colours meet WCAG AA on their tints.
@@ -113,7 +118,11 @@ p{{margin:0}}
 .small{{font-size:13px;line-height:1.5;color:var(--ink-2)}}
 
 /* The counter: finding, figures and the receipt on a flat pink field. */
-.counter{{background:var(--field);color:var(--field-ink);padding:56px 0 72px}}
+.counter{{background:var(--field);color:var(--field-ink);padding:56px 0 0}}
+/* Below 1100px the fix list follows the receipt on white; from 1100px it sits beside it. */
+.till{{margin-bottom:72px}}
+.fixsec{{background:var(--paper);color:var(--ink);box-shadow:0 0 0 100vmax var(--paper);
+clip-path:inset(0 -100vmax)}}
 .meta{{font-size:13px;color:var(--field-ink-2);overflow-wrap:anywhere}}
 .meta .mono{{font-size:13px}}
 h1{{font-size:52px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:12px 0 16px;
@@ -175,6 +184,7 @@ text-overflow:ellipsis;white-space:nowrap}}
 
 /* Details on white. */
 main section{{padding:64px 0 0}}
+.stage{{min-width:0}}
 .lead{{max-width:70ch;margin-top:8px;color:var(--ink-2)}}
 .group{{margin-top:32px}}
 .group h3 span{{font-weight:400;color:var(--ink-2)}}
@@ -184,8 +194,10 @@ border-top:1px solid var(--rule)}}
 .fixes li:last-child{{border-bottom:1px solid var(--rule)}}
 .fixes .ref{{padding-top:3px}}
 .fixes .claim{{max-width:70ch}}
-.fixes .why,.fixes .fix{{max-width:70ch;margin-top:4px;color:var(--ink-2)}}
-.fixes .fix b,.fixes .why b{{color:var(--ink);font-weight:600}}
+.fixes .why{{max-width:70ch;margin-top:2px;color:var(--ink-2);font-size:13px}}
+.fixes .why .mono{{font-size:13px}}
+.group .fix{{max-width:70ch;margin-top:4px;color:var(--ink-2)}}
+.group .fix b{{color:var(--ink);font-weight:600}}
 .empty{{margin-top:16px;max-width:70ch}}
 
 .legend{{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px 32px;
@@ -255,6 +267,19 @@ footer{{margin-top:96px;padding:24px 0 48px;border-top:1px solid var(--rule)}}
 .lockup a{{color:var(--ink-2)}}
 footer .small{{margin-top:8px;max-width:70ch}}
 
+@media (min-width:1100px){{
+ .counter{{padding-bottom:72px}}
+ .stage{{display:grid;grid-template-columns:480px minmax(0,1fr);gap:64px;align-items:start;
+  margin-top:56px}}
+ .till{{margin:0}}
+ .till .r{{grid-template-columns:480px}}
+ .till .n{{display:none}}
+ .fixsec{{background:none;color:var(--field-ink);box-shadow:none;clip-path:none;padding:12px 0 0}}
+ .fixsec .lead,.fixsec .why,.fixsec .fix,.fixsec .group h3 span{{color:var(--field-ink-2)}}
+ .fixsec .fix b{{color:var(--field-ink)}}
+ .fixsec .fixes li{{border-color:var(--field-rule);padding:12px 0}}
+ .fixsec .group{{margin-top:24px}}
+}}
 @media (max-width:900px){{
  .docgrid,.lede{{grid-template-columns:minmax(0,1fr)}}
  .figures{{max-width:560px}}
@@ -397,28 +422,28 @@ def _meta(report: Report) -> str:
 
 
 def _fixes(report: Report) -> str:
+    """Unsupported claims grouped by what is wrong: one plain fix per group, one line per claim."""
     flags = flagged(report)
     if not flags:
         return ('<p class="empty">No unsupported claims. Every factual-sounding sentence has a '
                 'source, or reads as an assumption or opinion.</p>')
-    known = {rule for rule, _ in GROUPS}
-    groups = [*GROUPS, ("", "Other unsupported claims")]
+    known = {rule for rule, _, _ in GROUPS}
     out = []
-    for rule, title in groups:
+    for rule, title, fix in [*GROUPS, ("", "Other unsupported claims", "")]:
         items = [c for c in flags if (c.rule == rule if rule else c.rule not in known)]
         if not items:
             continue
         lis = []
         for c in items:
-            why = "; ".join(c.issues) or c.reason
-            fix = c.suggestion or suggest(c)
-            lis.append(
-                f'<li><a class="ref mono" href="#{e(c.id)}">L{e(c.line)}</a><div>'
-                f'<p class="claim">{e(c.text)}</p>'
-                f'<p class="why"><b>Why:</b> {e(why[:1].upper() + why[1:])}</p>'
-                + (f'<p class="fix"><b>Fix:</b> {e(fix)}</p>' if fix else "")
-                + "</div></li>")
-        out.append(f'<div class="group"><h3>{e(title)} <span>{len(items)}</span></h3>'
+            note = _note_for(c)
+            detail = "" if note == "No source found" else f'<p class="why">{note}</p>'
+            if not rule:
+                own = c.suggestion or suggest(c)
+                detail += f'<p class="why">Fix: {e(own)}</p>' if own else ""
+            lis.append(f'<li><a class="ref mono" href="#{e(c.id)}">L{e(c.line)}</a><div>'
+                       f'<p class="claim">{e(c.text)}</p>{detail}</div></li>')
+        fix_html = f'<p class="fix"><b>Fix:</b> {e(fix)}</p>' if fix else ""
+        out.append(f'<div class="group"><h3>{e(title)} <span>{len(items)}</span></h3>{fix_html}'
                    f'<ol class="fixes">{"".join(lis)}</ol></div>')
     return "".join(out)
 
@@ -545,28 +570,31 @@ def render_html(report: Report) -> str:
 </head>
 <body>
 <a class="skip" href="#document">Skip to the annotated document</a>
-<header class="counter">
+<main>
+<div class="counter">
 <div class="wrap">
-<div class="lede">
+<header class="lede">
 <div>
 <p class="meta">{_meta(report)}</p>
 <h1>{e(title)}</h1>
 <p class="context">{e(context(report))}</p>
 </div>
 {_figures(report)}
-</div>
-{_receipt(report)}
-</div>
 </header>
-<main class="wrap">
-<section aria-labelledby="fix">
+<div class="stage">
+{_receipt(report)}
+<section class="fixsec" aria-labelledby="fix">
 <h2 id="fix">What to fix first</h2>
 <p class="lead">{_plural(unsupported, "claim sounds", "claims sound")} factual but {"has" if unsupported == 1 else "have"} nothing
-behind {"it" if unsupported == 1 else "them"}, grouped by what is wrong. Line numbers refer to
+behind {"it" if unsupported == 1 else "them"}. Line numbers refer to
 <span class="mono">{e(report.document.path)}</span>.</p>
 {_fixes(report)}
 {llm}
 </section>
+</div>
+</div>
+</div>
+<div class="wrap">
 <section aria-labelledby="document">
 <h2 id="document">The document, claim by claim</h2>
 <p class="lead">Every claim is highlighted and tagged with its class. Hover a claim, or move to it
@@ -594,6 +622,7 @@ Its source, quoted snippet, the rule that fired and a suggested fix show here.</
 <p class="small" style="margin-top:8px;overflow-wrap:anywhere">Image URL:
 <span class="mono">{e(badge_url(s.score))}</span></p>
 </section>
+</div>
 </main>
 <footer class="wrap">
 <p class="lockup"><b>receipts</b><span>Part of the PM tools family</span>
