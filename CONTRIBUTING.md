@@ -27,6 +27,9 @@ receipts prd-smart-reminders.md -e research --rewrite-suggestions --out-dir outp
 receipts prd-smart-reminders.md -e research --rewrite-suggestions --no-color > output/prd-smart-reminders.receipts.txt
 ```
 
+If the HTML changes, refresh `docs/report.png` and `docs/tooltip.png` (1280×800 at device scale
+factor 2, the second with the claim on line 17 hovered) with Playwright or any browser.
+
 The bundled demo (`src/prd_receipts/demo/`) is a copy of `examples/prd-smart-reminders.md`
 and `examples/research/`; a test fails if they drift. Copy both when you edit the example.
 

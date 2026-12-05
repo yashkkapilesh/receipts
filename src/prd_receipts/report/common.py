@@ -5,16 +5,10 @@ from __future__ import annotations
 from ..models import ASSUMPTION, EVIDENCE, OPINION, UNSUPPORTED, Claim, Report
 
 COLORS = {
-    EVIDENCE: "#1a7f37",
-    ASSUMPTION: "#b35900",
-    OPINION: "#6f42c1",
-    UNSUPPORTED: "#cf222e",
-}
-BG = {
-    EVIDENCE: "#dafbe1",
-    ASSUMPTION: "#fff1d6",
-    OPINION: "#efe5ff",
-    UNSUPPORTED: "#ffe1e1",
+    EVIDENCE: "#1F9D55",
+    ASSUMPTION: "#D98C00",
+    OPINION: "#6E44C9",
+    UNSUPPORTED: "#D7261E",
 }
 SHORT = {EVIDENCE: "ev", ASSUMPTION: "as", OPINION: "op", UNSUPPORTED: "un"}
 _IMPORTANCE_RANK = {"high": 0, "medium": 1, "low": 2}

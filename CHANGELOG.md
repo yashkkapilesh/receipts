@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Redesigned every visual surface around a till receipt on a pale pink counter: the HTML
+  report (finding as the title, a receipt with one line per claim and margin notes, fixes
+  grouped by what is wrong, a source panel that follows hover and keyboard focus, dark mode),
+  the 1200×630 share card and the terminal output (80 columns, NO_COLOR respected).
+- Bundled Schibsted Grotesk and JetBrains Mono (SIL OFL 1.1), embedded in HTML and SVG.
+- Removed emoji from outputs and the job summary.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

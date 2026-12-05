@@ -12,7 +12,8 @@ from helpers import EXAMPLES, ROOT, grade
 def test_demo_runs_and_reports_score(capsys):
     assert main(["--demo", "--no-color"]) == 0
     out = capsys.readouterr().out
-    assert "Evidence Score:" in out and "number not found in source" in out
+    assert "Evidence Score" in out and "of claims have receipts" in out
+    assert "number not found in source" in out
 
 
 def test_fail_under_gate(capsys):

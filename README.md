@@ -1,18 +1,17 @@
-# 🧾 receipts
+# receipts
 
-**Show me the receipts: an evidence-graded PRD.** For PMs and product leaders who want
-every "users want X" and "this will lift retention 20%" tagged **Evidence / Assumption /
-Opinion / Unsupported** and linked to the quote, metric or ticket behind it.
+receipts grades every claim in a PRD as Evidence, Assumption, Opinion or Unsupported and links
+it to the quote, metric or ticket behind it. It is for PMs and product leaders who want to know
+which sentences in a spec are backed before anyone builds on them.
 
 [![CI](https://github.com/yashkkapilesh/receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkkapilesh/receipts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Evidence Score: 38% backed](https://img.shields.io/badge/Evidence%20Score-38%25%20backed-orange)](examples/output/prd-smart-reminders.receipts.md)
 
-<!-- Demo GIF: record with `vhs docs/demo.tape` (see docs/demo.tape), then uncomment: -->
-<!-- ![receipts demo](docs/demo.gif) -->
+![Share card: 38% of claims have receipts, with a till receipt of the claim counts](examples/output/prd-smart-reminders.receipts.svg)
 
-![Annotated HTML report: every claim highlighted by class](docs/report.png)
+![The HTML report: the finding, the key figures and the receipt with one line per claim](docs/report.png)
 
 ## What's New
 
@@ -58,52 +57,62 @@ Real output of `receipts --demo` (excerpt; full run in
 [examples/output/](examples/output/prd-smart-reminders.receipts.txt)):
 
 ```text
-receipts: demo/prd-smart-reminders.md
-Evidence Score: 38% backed (8/21 claims) · weighted 42% · 8 unsupported
-Evidence: 8  Assumption: 3  Opinion: 2  Unsupported: 8
-evidence: demo/research (7 files)
+receipts  demo/prd-smart-reminders.md
 
-  L9    Assumption  Smart Reminders will increase D30 retention by 20%.
-         rule: unsourced-prediction
-         ? look in: metrics.csv:4
-         → Make it testable: 'We expect Smart Reminders will increase D30 retention by 20%; we will validate this with <metric> by <date>.' Possible source: metrics.csv:4.
-  L14   Evidence    Support receives about 140 tickets a month about missed due dates (SUP-1042).
-         rule: explicit-citation-verified · source: support-tickets.csv:2
-  L17   Unsupported D30 retention for teams that never set a reminder is 18% (source: metrics.csv).
-         rule: number-not-in-source · source: metrics.csv:3
-         ! number not found in source metrics.csv:3: 18% (source says 22%)
-         → Update the number to match the source, or cite the source that contains it. Checked: metrics.csv:3.
-  L19   Unsupported Email reminders have a 41% open rate, so email is clearly not the channel.
-         rule: number-not-in-source · source: metrics.csv:5
-         ! number not found in source metrics.csv:5: 41% (source says 23%)
-         → Update the number to match the source, or cite the source that contains it. Checked: metrics.csv:5.
-  L28   Evidence    Customers on the October 14 call said the morning digest is the only email they read ever…
-         rule: auto-matched · source: call-2026-10-14.vtt:5
-         → Backed by call-2026-10-14.vtt:5; add an explicit citation so readers can check it.
-  L30   Unsupported Enterprise admins asked for reminder escalation rules (SUP-9999).
-         rule: citation-not-found
-         ! cited source not found in evidence folder: SUP-9999
-         → Add the cited ticket/file to the evidence folder or fix the reference.
-  L36   Unsupported Marco, a freelance designer, said "reminders are the only reason I would pay for Pro".
-         rule: quote-not-verbatim
-         ! quote not found verbatim in evidence: “reminders are the only reason I would pay for Pro”
-         ? look in: interviews/interview-07-marco.md:1
-         → Paste the exact quote from the transcript/notes and cite the interview id.
+38% of claims have receipts
+8 of 21 claims in “PRD: Smart Reminders” are backed by a source that checks out.
+8 claims have no receipt, 2 of them because the number differs from the source.
+
+  Evidence             8
+  Assumption           3
+  Opinion              2
+  Unsupported          8
+  Evidence Score     38%
+  Weighted score     42%
+  Wrong numbers        2
+  Checked against   research (7 files)
+
+  Line  Class        Claim
+
+  L7    Unsupported  Overdue work is the top reason small teams stop using
+                     Taskline.
+                     rule   no-source
+                     fix    Add a source (quote, metric or ticket) or rephrase
+                            as an assumption: 'We believe overdue work is the
+                            top reason small teams stop using Taskline.'
+
+  L9    Assumption   Smart Reminders will increase D30 retention by 20%.
+                     rule   unsourced-prediction
+                     look   metrics.csv:4
+                     fix    Make it testable: 'We expect Smart Reminders will
+                            increase D30 retention by 20%; we will validate this
+
+  ...
+
+  L17   Unsupported  D30 retention for teams that never set a reminder is 18%
+                     (source: metrics.csv).
+                     rule   number-not-in-source
+                     source metrics.csv:3
+                     issue  number not found in source metrics.csv:3: 18%
+                            (source says 22%)
+                     fix    Update the number to match the source, or cite the
+                            source that contains it. Checked: metrics.csv:3.
 ```
 
-Hover or Tab onto any highlighted sentence in the HTML report to see its source snippet,
-`file:line`, the rule that fired and a rewrite suggestion:
+In the HTML report, hover a highlighted claim or Tab to it: the source panel shows its source
+snippet, `file:line`, the rule that fired and a fix. Each class has its own underline style and a
+text tag, so the report does not rely on colour alone. It has no JavaScript and follows your
+light or dark setting.
 
 ![Hovering a claim shows its source and why it was flagged](docs/tooltip.png)
 
-Every run can also produce a share card ([SVG](examples/output/prd-smart-reminders.receipts.svg))
-and a badge for the top of your PRD:
+Every run can also produce the share card at the top of this page
+([SVG](examples/output/prd-smart-reminders.receipts.svg), 1200×630, fonts embedded) and a badge
+for the top of your PRD:
 
 ```markdown
 ![Evidence Score: 38% backed](https://img.shields.io/badge/Evidence%20Score-38%25%20backed-orange)
 ```
-
-<img src="examples/output/prd-smart-reminders.receipts.svg" alt="Share card: Evidence Score 38% backed" width="600">
 
 ## How it works
 
@@ -262,7 +271,8 @@ alongside those tools (export your research to `.md/.csv/.json` and point `--evi
 
 Rules are plain regex data, so adding a hedge phrase or a citation format is a 5-minute PR.
 See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and
-[SECURITY.md](SECURITY.md).
+[SECURITY.md](SECURITY.md). To record a terminal demo, run `vhs docs/demo.tape`
+([vhs](https://github.com/charmbracelet/vhs)).
 
 ## Part of the PM tools family
 
@@ -279,8 +289,12 @@ Free, local-first, deterministic tools for product people:
 - [receipts](https://github.com/yashkkapilesh/receipts): **this repo**
 - [edge-oracle](https://github.com/yashkkapilesh/edge-oracle): the unhappy-path generator: turns a user story into a ranked edge-case matrix and Gherkin
 
-If receipts saved you from shipping a PRD built on a wrong number, a ⭐ helps other PMs find it.
+If receipts saved you from shipping a PRD built on a wrong number, a star helps other PMs find it.
 
 ## License
 
 [MIT](LICENSE) © 2026 yashkkapilesh
+
+The HTML report and share card embed two fonts under the SIL Open Font License 1.1:
+Schibsted Grotesk and JetBrains Mono. Their licences ship next to the font files in
+[src/prd_receipts/assets/fonts/](src/prd_receipts/assets/fonts/).

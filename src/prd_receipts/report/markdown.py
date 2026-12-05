@@ -66,7 +66,7 @@ def render_markdown(report: Report) -> str:
 def render_summary(reports: list[Report], fail_under: float | None = None,
                    metric: str = "score") -> str:
     """Compact Markdown for GitHub job summaries and PR comments."""
-    out = ["## 🧾 receipts: evidence gate", ""]
+    out = ["## receipts: evidence gate", ""]
     if not reports:
         out.append("No PRDs matched in this change.")
         return "\n".join(out) + "\n"
@@ -75,9 +75,9 @@ def render_summary(reports: list[Report], fail_under: float | None = None,
     for r in reports:
         s = r.score
         value = s.score if metric == "score" else s.weighted
-        status = "✅ pass"
+        status = "pass"
         if fail_under is not None and value < fail_under:
-            status = f"❌ below {fail_under:g}%"
+            status = f"below {fail_under:g}%"
         out.append(f"| `{_cell(r.document.path, 80)}` | {badge_markdown(s.score)} | "
                    f"{round(s.weighted)}% | {s.backed}/{s.total} | "
                    f"{s.counts.get(UNSUPPORTED, 0)} | {status} |")
