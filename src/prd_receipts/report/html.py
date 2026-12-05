@@ -14,6 +14,7 @@ from html import escape
 from .. import __version__
 from ..badge import badge_markdown, badge_url
 from ..models import ASSUMPTION, EVIDENCE, LABELS, OPINION, UNSUPPORTED, Claim, Report
+from .presentation import enhance_report
 from ..suggest import suggest
 from .common import SHORT, flagged, hint_of, llm_tag, number_mismatches, source_of
 from .receipt import (
@@ -552,6 +553,7 @@ def _claims_table(report: Report) -> str:
             "</thead><tbody>" + "".join(rows) + "</tbody></table></div>")
 
 
+@enhance_report
 def render_html(report: Report) -> str:
     s = report.score
     title = finding(report)
