@@ -14,9 +14,9 @@ from html import escape
 from .. import __version__
 from ..badge import badge_markdown, badge_url
 from ..models import ASSUMPTION, EVIDENCE, LABELS, OPINION, UNSUPPORTED, Claim, Report
-from .presentation import enhance_report
 from ..suggest import suggest
 from .common import SHORT, flagged, hint_of, llm_tag, number_mismatches, source_of
+from .presentation import enhance_report
 from .receipt import (
     CLASS_COLORS,
     MONO,
@@ -45,37 +45,79 @@ DESCRIPTIONS = {
 
 # Unsupported claims grouped by what is wrong, in the order a reviewer should fix them.
 GROUPS = (
-    ("number-not-in-source", "Numbers that differ from their source",
-     "Change the number to match the source, or cite the source that contains it."),
-    ("citation-not-found", "Citations that point nowhere",
-     "Add the cited ticket or file to the evidence folder, or fix the reference."),
-    ("quote-not-verbatim", "Quotes not found word for word",
-     "Paste the exact words from the transcript or notes and cite the interview."),
-    ("no-source", "Claims with no source at all",
-     "Add a source (a quote, metric or ticket), or reword the claim as an assumption: "
-     "\u201cWe believe \u2026\u201d."),
+    (
+        "number-not-in-source",
+        "Numbers that differ from their source",
+        "Change the number to match the source, or cite the source that contains it.",
+    ),
+    (
+        "citation-not-found",
+        "Citations that point nowhere",
+        "Add the cited ticket or file to the evidence folder, or fix the reference.",
+    ),
+    (
+        "quote-not-verbatim",
+        "Quotes not found word for word",
+        "Paste the exact words from the transcript or notes and cite the interview.",
+    ),
+    (
+        "no-source",
+        "Claims with no source at all",
+        "Add a source (a quote, metric or ticket), or reword the claim as an assumption: "
+        "\u201cWe believe \u2026\u201d.",
+    ),
 )
 
 # Light and dark tokens. Text variants of the class colours meet WCAG AA on their tints.
 LIGHT = {
-    "paper": "#FFFFFF", "ink": "#111111", "ink-2": "#555555", "rule": "#E4E4E4",
-    "field": PINK, "field-ink": "#111111", "field-ink-2": "#4A3A3F", "field-rule": "#E8AEBD",
-    "till": "#FFFFFF", "till-ink": "#111111", "till-ink-2": "#555555",
-    "panel": "#FAFAFA", "focus": "#111111",
-    "ev": CLASS_COLORS[EVIDENCE], "as": CLASS_COLORS[ASSUMPTION],
-    "op": CLASS_COLORS[OPINION], "un": CLASS_COLORS[UNSUPPORTED],
-    "ev-text": "#166E3B", "as-text": "#7A4F00", "op-text": "#5E3AAD", "un-text": "#B01F18",
-    "ev-tint": "rgba(31,157,85,.13)", "as-tint": "rgba(217,140,0,.15)",
-    "op-tint": "rgba(110,68,201,.12)", "un-tint": "rgba(215,38,30,.11)",
+    "paper": "#FFFFFF",
+    "ink": "#111111",
+    "ink-2": "#555555",
+    "rule": "#E4E4E4",
+    "field": PINK,
+    "field-ink": "#111111",
+    "field-ink-2": "#4A3A3F",
+    "field-rule": "#E8AEBD",
+    "till": "#FFFFFF",
+    "till-ink": "#111111",
+    "till-ink-2": "#555555",
+    "panel": "#FAFAFA",
+    "focus": "#111111",
+    "ev": CLASS_COLORS[EVIDENCE],
+    "as": CLASS_COLORS[ASSUMPTION],
+    "op": CLASS_COLORS[OPINION],
+    "un": CLASS_COLORS[UNSUPPORTED],
+    "ev-text": "#166E3B",
+    "as-text": "#7A4F00",
+    "op-text": "#5E3AAD",
+    "un-text": "#B01F18",
+    "ev-tint": "rgba(31,157,85,.13)",
+    "as-tint": "rgba(217,140,0,.15)",
+    "op-tint": "rgba(110,68,201,.12)",
+    "un-tint": "rgba(215,38,30,.11)",
 }
 DARK = {
-    "paper": "#121212", "ink": "#F2F2F2", "ink-2": "#B8B8B8", "rule": "#2E2E2E",
-    "field": "#4A1E2B", "field-ink": "#F2F2F2", "field-ink-2": "#E6C9D1", "field-rule": "#6E3445",
-    "till": "#F6F4EF", "till-ink": "#111111", "till-ink-2": "#555555",
-    "panel": "#1A1A1A", "focus": "#F2F2F2",
-    "ev-text": "#5CC287", "as-text": "#E8A93A", "op-text": "#B49DE6", "un-text": "#F08A85",
-    "ev-tint": "rgba(76,177,119,.20)", "as-tint": "rgba(232,169,58,.20)",
-    "op-tint": "rgba(168,143,223,.22)", "un-tint": "rgba(240,138,133,.20)",
+    "paper": "#121212",
+    "ink": "#F2F2F2",
+    "ink-2": "#B8B8B8",
+    "rule": "#2E2E2E",
+    "field": "#4A1E2B",
+    "field-ink": "#F2F2F2",
+    "field-ink-2": "#E6C9D1",
+    "field-rule": "#6E3445",
+    "till": "#F6F4EF",
+    "till-ink": "#111111",
+    "till-ink-2": "#555555",
+    "panel": "#1A1A1A",
+    "focus": "#F2F2F2",
+    "ev-text": "#5CC287",
+    "as-text": "#E8A93A",
+    "op-text": "#B49DE6",
+    "un-text": "#F08A85",
+    "ev-tint": "rgba(76,177,119,.20)",
+    "as-tint": "rgba(232,169,58,.20)",
+    "op-tint": "rgba(168,143,223,.22)",
+    "un-tint": "rgba(240,138,133,.20)",
 }
 
 
@@ -96,9 +138,12 @@ def _css(report: Report) -> str:
     per_claim = []
     for c in report.claims:
         if _SAFE_ID.match(c.id):
-            per_claim.append(f".docgrid:has(#{c.id}:hover,#{c.id}:focus) #tip-{c.id}"
-                             "{display:block}")
-    return font_face_css() + f"""
+            per_claim.append(
+                f".docgrid:has(#{c.id}:hover,#{c.id}:focus) #tip-{c.id}{{display:block}}"
+            )
+    return (
+        font_face_css()
+        + f"""
 :root{{{_vars(LIGHT)};color-scheme:light}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{{dark};color-scheme:dark}}}}
 :root[data-theme=dark]{{{dark};color-scheme:dark}}
@@ -245,7 +290,7 @@ padding-bottom:12px;border-bottom:1px solid var(--rule)}}
 .tip dt{{color:var(--ink-2)}}.tip dd{{margin:0;overflow-wrap:anywhere}}
 .tip q{{display:block;color:var(--ink-2);font-style:italic;margin-top:4px}}
 .tip .mono{{font-size:13px}}
-{''.join(per_claim)}
+{"".join(per_claim)}
 
 .scroll{{overflow-x:auto;margin-top:24px}}
 table{{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45}}
@@ -303,6 +348,7 @@ footer .small{{margin-top:8px;max-width:70ch}}
 }}
 @media print{{.panel{{display:none}}.counter{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
 """
+    )
 
 
 # --------------------------------------------------------------------------- receipt
@@ -322,18 +368,20 @@ def _note_for(c: Claim) -> str:
     if c.rule == "number-not-in-source" and c.issues:
         m = re.search(r"source (\S+):\s*(.+?)\s*\(source says ([^)]*)\)", c.issues[0])
         if m:
-            return (f"Says {e(m.group(2))}; <span class=\"mono\">{e(m.group(1))}</span> says "
-                    f"{e(m.group(3))}")
+            return (
+                f'Says {e(m.group(2))}; <span class="mono">{e(m.group(1))}</span> says '
+                f"{e(m.group(3))}"
+            )
     if c.rule == "citation-not-found" and c.issues:
         ref = c.issues[0].split(":", 1)[-1].strip()
-        return f"Cites <span class=\"mono\">{e(ref)}</span>, which is not in the evidence folder"
+        return f'Cites <span class="mono">{e(ref)}</span>, which is not in the evidence folder'
     if c.rule == "quote-not-verbatim":
         hint = hint_of(c)
-        where = f"; closest: <span class=\"mono\">{e(hint)}</span>" if hint else ""
+        where = f'; closest: <span class="mono">{e(hint)}</span>' if hint else ""
         return f"Quote not found word for word{where}"
     hint = hint_of(c)
     if hint:
-        return f"No source; maybe <span class=\"mono\">{e(hint)}</span>"
+        return f'No source; maybe <span class="mono">{e(hint)}</span>'
     return "No source found"
 
 
@@ -341,53 +389,91 @@ def _receipt(report: Report) -> str:
     s = report.score
     doc = report.document
     rows = [_row("tear top")]
-    rows.append(_row("shop", "<b>RECEIPTS</b><span>Evidence check</span>"
-                             f"<span>{e(doc.title or doc.path)}</span>"))
+    rows.append(
+        _row(
+            "shop",
+            f"<b>RECEIPTS</b><span>Evidence check</span><span>{e(doc.title or doc.path)}</span>",
+        )
+    )
     rows.append(_row("dash"))
     rows.append(_kv("File", e(doc.path)))
-    evidence = (f"{e(report.evidence_dir)} ({report.evidence_files})" if report.evidence_dir
-                else "none")
-    rows.append(_kv("Evidence", evidence,
-                    note="" if report.evidence_dir else
-                    "No evidence folder: pass <span class=\"mono\">--evidence ./research</span>"
-                    " to verify claims"))
+    evidence = (
+        f"{e(report.evidence_dir)} ({report.evidence_files})" if report.evidence_dir else "none"
+    )
+    rows.append(
+        _kv(
+            "Evidence",
+            evidence,
+            note=""
+            if report.evidence_dir
+            else 'No evidence folder: pass <span class="mono">--evidence ./research</span>'
+            " to verify claims",
+        )
+    )
     rows.append(_kv("Rules", f"receipts {e(__version__)}"))
     rows.append(_row("dash"))
-    rows.append(_row("it head", '<span class="ln">Ln</span><span class="t">Claim</span>'
-                                '<span class="st">Status</span>'))
+    rows.append(
+        _row(
+            "it head",
+            '<span class="ln">Ln</span><span class="t">Claim</span><span class="st">Status</span>',
+        )
+    )
     for c in report.claims[:MAX_RECEIPT_ITEMS]:
         k = SHORT[c.label]
-        paper = (f'<a href="#{e(c.id)}" title="{e(c.id)}: {e(c.text)}">'
-                 f'<span class="ln">{e(c.line)}</span><span class="t">{e(c.text)}</span>'
-                 f'<span class="st"><i class="sw-{k}"></i><span>{e(c.label)}</span></span></a>')
+        paper = (
+            f'<a href="#{e(c.id)}" title="{e(c.id)}: {e(c.text)}">'
+            f'<span class="ln">{e(c.line)}</span><span class="t">{e(c.text)}</span>'
+            f'<span class="st"><i class="sw-{k}"></i><span>{e(c.label)}</span></span></a>'
+        )
         note = _note_for(c) if c.label == UNSUPPORTED else ""
         if note:
             note = f'<span class="mono">L{e(c.line)}</span> {note}'
         rows.append(_row("it", paper, note))
     more = len(report.claims) - MAX_RECEIPT_ITEMS
     if more > 0:
-        rows.append(_row("it", f"<span class=\"t\">… and {more} more claims</span>"))
+        rows.append(_row("it", f'<span class="t">… and {more} more claims</span>'))
     if not report.claims:
         rows.append(_row("it", '<span class="t">No claims found</span>'))
     rows.append(_row("dash"))
     for label in LABELS:
         k = SHORT[label]
-        rows.append(_kv(f'<i class="sw-{k}" style="display:inline-block;width:8px;height:8px;'
-                        f'margin-right:8px"></i>{e(label)}', str(s.counts.get(label, 0))))
+        rows.append(
+            _kv(
+                f'<i class="sw-{k}" style="display:inline-block;width:8px;height:8px;'
+                f'margin-right:8px"></i>{e(label)}',
+                str(s.counts.get(label, 0)),
+            )
+        )
     rows.append(_kv("Claims", str(s.total)))
     rows.append(_row("dash double"))
-    rows.append(_kv("TOTAL BACKED", f"{pct(s.score)}%", "kv total",
-                    "Evidence Score: Evidence claims divided by all claims"))
-    rows.append(_kv("Weighted", f"{pct(s.weighted)}%", note=(
-        "Problem, Background, Goals and Metrics count double; Risks count half")))
+    rows.append(
+        _kv(
+            "TOTAL BACKED",
+            f"{pct(s.score)}%",
+            "kv total",
+            "Evidence Score: Evidence claims divided by all claims",
+        )
+    )
+    rows.append(
+        _kv(
+            "Weighted",
+            f"{pct(s.weighted)}%",
+            note=("Problem, Background, Goals and Metrics count double; Risks count half"),
+        )
+    )
     rows.append(_row("dash"))
     bars, units = barcode(doc_hash(report))
     rects = "".join(f'<rect x="{x}" width="{w}" height="10"/>' for x, w in bars)
-    rows.append(_row("bar", f'<svg viewBox="0 0 {units} 10" preserveAspectRatio="none" '
-                            f'fill="currentColor" aria-hidden="true" focusable="false" '
-                            f'shape-rendering="crispEdges">{rects}</svg>',
-                     "Barcode and number come from a hash of the document, so the same PRD "
-                     "always prints the same receipt"))
+    rows.append(
+        _row(
+            "bar",
+            f'<svg viewBox="0 0 {units} 10" preserveAspectRatio="none" '
+            f'fill="currentColor" aria-hidden="true" focusable="false" '
+            f'shape-rendering="crispEdges">{rects}</svg>',
+            "Barcode and number come from a hash of the document, so the same PRD "
+            "always prints the same receipt",
+        )
+    )
     rows.append(_row("no", f"No. {e(receipt_number(report))}"))
     rows.append(_row("thanks", "Same input, same score.<br>Keep your receipts."))
     rows.append(_row("tear bottom"))
@@ -406,17 +492,24 @@ def _figures(report: Report) -> str:
         (str(s.counts.get(UNSUPPORTED, 0)), "unsupported"),
         (str(number_mismatches(report)), "wrong numbers"),
     ]
-    return '<dl class="figures">' + "".join(
-        f"<div><dt>{label}</dt><dd>{value}</dd></div>" for value, label in items) + "</dl>"
+    return (
+        '<dl class="figures">'
+        + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for value, label in items)
+        + "</dl>"
+    )
 
 
 def _meta(report: Report) -> str:
     doc = f'<span class="mono">{e(report.document.path)}</span>'
     if report.evidence_dir:
-        return (f"Evidence check of {doc} against <span class=\"mono\">"
-                f"{e(report.evidence_dir)}</span> ({_plural(report.evidence_files, 'file', 'files')})")
-    return (f"Evidence check of {doc}. No evidence folder given, so only explicit citations and "
-            "wording were checked")
+        return (
+            f'Evidence check of {doc} against <span class="mono">'
+            f"{e(report.evidence_dir)}</span> ({_plural(report.evidence_files, 'file', 'files')})"
+        )
+    return (
+        f"Evidence check of {doc}. No evidence folder given, so only explicit citations and "
+        "wording were checked"
+    )
 
 
 # --------------------------------------------------------------------------- details
@@ -426,8 +519,10 @@ def _fixes(report: Report) -> str:
     """Unsupported claims grouped by what is wrong: one plain fix per group, one line per claim."""
     flags = flagged(report)
     if not flags:
-        return ('<p class="empty">No unsupported claims. Every factual-sounding sentence has a '
-                'source, or reads as an assumption or opinion.</p>')
+        return (
+            '<p class="empty">No unsupported claims. Every factual-sounding sentence has a '
+            "source, or reads as an assumption or opinion.</p>"
+        )
     known = {rule for rule, _, _ in GROUPS}
     out = []
     for rule, title, fix in [*GROUPS, ("", "Other unsupported claims", "")]:
@@ -441,11 +536,15 @@ def _fixes(report: Report) -> str:
             if not rule:
                 own = c.suggestion or suggest(c)
                 detail += f'<p class="why">Fix: {e(own)}</p>' if own else ""
-            lis.append(f'<li><a class="ref mono" href="#{e(c.id)}">L{e(c.line)}</a><div>'
-                       f'<p class="claim">{e(c.text)}</p>{detail}</div></li>')
+            lis.append(
+                f'<li><a class="ref mono" href="#{e(c.id)}">L{e(c.line)}</a><div>'
+                f'<p class="claim">{e(c.text)}</p>{detail}</div></li>'
+            )
         fix_html = f'<p class="fix"><b>Fix:</b> {e(fix)}</p>' if fix else ""
-        out.append(f'<div class="group"><h3>{e(title)} <span>{len(items)}</span></h3>{fix_html}'
-                   f'<ol class="fixes">{"".join(lis)}</ol></div>')
+        out.append(
+            f'<div class="group"><h3>{e(title)} <span>{len(items)}</span></h3>{fix_html}'
+            f'<ol class="fixes">{"".join(lis)}</ol></div>'
+        )
     return "".join(out)
 
 
@@ -454,16 +553,30 @@ def _tip(c: Claim) -> str:
     rows = [("Why", e(c.reason))]
     for link in c.links:
         if link.method == "suggested":
-            rows.append(("Look in", f'<span class="mono">{e(link.file)}:{e(link.line)}</span>'
-                                    f'<q>{e(link.snippet)}</q>'))
+            rows.append(
+                (
+                    "Look in",
+                    f'<span class="mono">{e(link.file)}:{e(link.line)}</span>'
+                    f"<q>{e(link.snippet)}</q>",
+                )
+            )
         elif link.method == "external":
-            rows.append(("Source", f'<span class="mono">{e(link.file)}</span><br>external, '
-                                   "not verifiable offline"))
+            rows.append(
+                (
+                    "Source",
+                    f'<span class="mono">{e(link.file)}</span><br>external, not verifiable offline',
+                )
+            )
         else:
             status = "verified" if link.verified else "not verified"
-            rows.append(("Source", f'<span class="mono">{e(link.file)}:{e(link.line)}</span>'
-                                   f"<br>{e(link.method)} match, {status}"
-                                   f"<q>{e(link.snippet)}</q>"))
+            rows.append(
+                (
+                    "Source",
+                    f'<span class="mono">{e(link.file)}:{e(link.line)}</span>'
+                    f"<br>{e(link.method)} match, {status}"
+                    f"<q>{e(link.snippet)}</q>",
+                )
+            )
     for issue in c.issues:
         rows.append(("Problem", e(issue[:1].upper() + issue[1:])))
     if c.llm:
@@ -473,9 +586,11 @@ def _tip(c: Claim) -> str:
         rows.append(("Fix", e(fix)))
     rows.append(("Rule", f'<span class="mono">{e(c.rule)}</span>, importance {e(c.importance)}'))
     body = "".join(f"<dt>{k_}</dt><dd>{v}</dd>" for k_, v in rows)
-    return (f'<div class="tip" id="tip-{e(c.id)}">'
-            f'<p class="tip-head"><span class="tag {k}">{e(c.label)}</span>'
-            f'<span class="mono">{e(c.id)} · line {e(c.line)}</span></p><dl>{body}</dl></div>')
+    return (
+        f'<div class="tip" id="tip-{e(c.id)}">'
+        f'<p class="tip-head"><span class="tag {k}">{e(c.label)}</span>'
+        f'<span class="mono">{e(c.id)} · line {e(c.line)}</span></p><dl>{body}</dl></div>'
+    )
 
 
 def _document(report: Report) -> str:
@@ -511,7 +626,8 @@ def _document(report: Report) -> str:
                 pieces.append(
                     f'<span class="c {k}" id="{e(c.id)}" tabindex="0" '
                     f'aria-describedby="tip-{e(c.id)}">{e(s.text)}</span>'
-                    f'<span class="tag {k}">{e(c.label)}</span>')
+                    f'<span class="tag {k}">{e(c.label)}</span>'
+                )
         body = " ".join(pieces)
         if block.kind == "item":
             if not in_list:
@@ -528,18 +644,22 @@ def _document(report: Report) -> str:
 
 
 def _legend(report: Report) -> str:
-    return '<ul class="legend">' + "".join(
-        f'<li><b><span class="c {SHORT[label]}" style="cursor:default">{e(label)}</span> '
-        f'<span class="mono">{report.score.counts.get(label, 0)}</span></b>{DESCRIPTIONS[label]}</li>'
-        for label in LABELS) + "</ul>"
+    return (
+        '<ul class="legend">'
+        + "".join(
+            f'<li><b><span class="c {SHORT[label]}" style="cursor:default">{e(label)}</span> '
+            f'<span class="mono">{report.score.counts.get(label, 0)}</span></b>{DESCRIPTIONS[label]}</li>'
+            for label in LABELS
+        )
+        + "</ul>"
+    )
 
 
 def _claims_table(report: Report) -> str:
     rows = []
     for c in report.claims:
         src = source_of(c) or (f"look in {hint_of(c)}" if hint_of(c) else "")
-        issues = "".join(f'<span class="issue">{e(i[:1].upper() + i[1:])}</span>'
-                         for i in c.issues)
+        issues = "".join(f'<span class="issue">{e(i[:1].upper() + i[1:])}</span>' for i in c.issues)
         llm = f'<span class="issue">{e(llm_tag(c))}</span>' if c.llm else ""
         rows.append(
             f'<tr id="row-{e(c.id)}" class="{SHORT[c.label]}"><td><a href="#{e(c.id)}">{e(c.id)}</a></td>'
@@ -547,10 +667,13 @@ def _claims_table(report: Report) -> str:
             f'<td><span class="tag {SHORT[c.label]}">{e(c.label)}</span>{llm}</td>'
             f'<td class="claim">{e(c.text)}{issues}</td>'
             f'<td class="mono">{e(src)}</td><td class="mono">{e(c.rule)}</td>'
-            f"<td>{e(c.importance)}</td></tr>")
-    return ('<div class="scroll"><table><thead><tr><th>Claim</th><th class="num">Line</th>'
-            "<th>Class</th><th>Text</th><th>Source</th><th>Rule</th><th>Importance</th></tr>"
-            "</thead><tbody>" + "".join(rows) + "</tbody></table></div>")
+            f"<td>{e(c.importance)}</td></tr>"
+        )
+    return (
+        '<div class="scroll"><table><thead><tr><th>Claim</th><th class="num">Line</th>'
+        "<th>Class</th><th>Text</th><th>Source</th><th>Rule</th><th>Importance</th></tr>"
+        "</thead><tbody>" + "".join(rows) + "</tbody></table></div>"
+    )
 
 
 @enhance_report
